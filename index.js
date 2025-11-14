@@ -1,6 +1,6 @@
 import express from "express";
 import mongoose from "mongoose";
-import Student from "./models/Student.js";
+import studentRoute from "./routes/studentRoutes.js";
 
 const mongodbUrl = "mongodb+srv://admin:1234@cluster0.lzlrdvj.mongodb.net/?appName=Cluster0";
 
@@ -17,34 +17,8 @@ const port = 3000;
 
 app.use(express.json());
 
-app.get("/",(req,res)=>{
-   
-    console.log("get request received");
+app.use("/students",studentRoute);
 
-    Student.find().then(
-
-        (students)=>{
-
-            res.json(students)
-        }
-    )
-    
-});
-
-app.post("/",(req,res)=>{
-    console.log(req.body);
-
-    const student = new Student(req.body);
-    student.save().then(
-        ()=>{
-            res.json(
-                {
-                    message:"saved successfully"
-                }
-            )
-        }
-    )
-});
 
 app.listen(port,()=>{
     console.log("port is 3000");
